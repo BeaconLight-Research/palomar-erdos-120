@@ -1,3 +1,13 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+Modifications Copyright 2026 Drew Garman / BeaconLight Research.
+
+The definition `Erdos120.Erdos120For` and the theorem statement
+`Erdos120.erdos_120.variants.finite_set` are reproduced from
+`google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/120.lean`,
+commit `7db2ea3b91bfbd0ab620215163e6c488bbb916d5`, Apache-2.0). All other material
+in this repository is licensed under the MIT License; see LICENSE.
+-/
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -7,7 +17,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 This challenge module states the exact variant
 `Erdos120.erdos_120.variants.finite_set` from `google-deepmind/formal-conjectures`
-(`FormalConjectures/ErdosProblems/120.lean`), using only Mathlib imports.
+(`FormalConjectures/ErdosProblems/120.lean`, commit `7db2ea3b91bfbd0ab620215163e6c488bbb916d5`),
+using only Mathlib imports.
 
 *References:*
 - H. Steinhaus, *Sur les distances des points dans les ensembles de mesure positive*,

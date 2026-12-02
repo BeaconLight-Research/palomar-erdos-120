@@ -4,7 +4,7 @@ Machine-checked Lean 4 / Mathlib formalization of Steinhaus's finite-set theorem
 
 ## Theorem Formalized
 
-The statement matches `FormalConjectures/ErdosProblems/120.lean` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) verbatim, using only Mathlib imports:
+The statement matches `FormalConjectures/ErdosProblems/120.lean` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/120.lean) (pinned commit `7db2ea3b`) verbatim, using only Mathlib imports:
 
 - **`Erdos120.erdos_120.variants.finite_set`** (Steinhaus, 1920):
   For every finite set $A \subseteq \mathbb{R}$, `¬ Erdos120For A` — that is, every Lebesgue measurable set $E \subseteq \mathbb{R}$ of positive measure contains a nontrivial affine copy $a \cdot A + b$ ($a \neq 0$, $b \in \mathbb{R}$).
@@ -36,3 +36,7 @@ lake exe cache get
 lake --wfail build Erdos120 Solution
 lake build Challenge
 ```
+
+## License
+
+MIT License (see [LICENSE](LICENSE)). The verbatim upstream definition `Erdos120.Erdos120For` and theorem statement `Erdos120.erdos_120.variants.finite_set` originate from `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/120.lean`, commit `7db2ea3b91bfbd0ab620215163e6c488bbb916d5`, Apache-2.0).

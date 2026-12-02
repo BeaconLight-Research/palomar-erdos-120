@@ -12,12 +12,13 @@ project:
     where R = 1 + ∑_{x ∈ A} |x|, and uses translation invariance and finite subadditivity of
     Lebesgue measure on closedBall x₀ (r / 2) to produce a translate b for which a · A + b ⊆ E.
     The statement matches Erdos120.erdos_120.variants.finite_set in
-    google-deepmind/formal-conjectures verbatim.
+    google-deepmind/formal-conjectures at pinned commit 7db2ea3b91bfbd0ab620215163e6c488bbb916d5
+    verbatim.
   authors:
-    - "Drew Garman"
+    - "Drew Garman (@idirectships)"
   license: "MIT"
   responsible_maintainers:
-    - "Drew Garman"
+    - "Drew Garman (@idirectships)"
 
 classification:
   arxiv: ["math.CA", "math.CO"]
@@ -40,9 +41,9 @@ sources:
         role: "statement formalizer"
     id: "https://www.erdosproblems.com/120"
     type: "formalization"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/120.lean"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/120.lean"
     relationship: "adapts"
-    note: "Reproduces Erdos120For and erdos_120.variants.finite_set verbatim on top of Mathlib."
+    note: "Pinned to commit 7db2ea3b91bfbd0ab620215163e6c488bbb916d5. Reproduces Erdos120For and erdos_120.variants.finite_set verbatim on top of Mathlib."
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
@@ -55,22 +56,24 @@ status:
     The open infinite-set conjecture erdos_120 is outside scope.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
     - method: "agent"
-      models: []
+      models: ["claude-opus-4-6", "gpt-5.4"]
       framework: "Lean 4 / Mathlib interactive proof development"
-      tool_setup: "AI-assisted proof engineering verified with Lean 4 kernel and Mathlib"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4.35.0 kernel and Mathlib"
   notes: >-
     Statement definition and theorem signature were audited line-by-line against upstream
-    FormalConjectures/ErdosProblems/120.lean; all proofs are machine-checked by Lean's kernel.
+    FormalConjectures/ErdosProblems/120.lean at commit 7db2ea3b91bfbd0ab620215163e6c488bbb916d5;
+    all proofs are machine-checked by Lean's kernel.
 
 fidelity:
   divergences: >-
     None. Erdos120For and erdos_120.variants.finite_set are reproduced verbatim from
-    FormalConjectures/ErdosProblems/120.lean using only standard Mathlib imports.
+    FormalConjectures/ErdosProblems/120.lean at pinned commit
+    7db2ea3b91bfbd0ab620215163e6c488bbb916d5 using only standard Mathlib imports.
 
 review:
   status: "self-assessed"
