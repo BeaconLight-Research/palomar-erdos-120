@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 120: Steinhaus Finite-Set Theorem"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of Steinhaus's finite-set theorem for
+    Erdős Problem 120: every Lebesgue measurable set E ⊆ ℝ of positive measure contains a
+    nontrivial affine copy a · A + b (with a ≠ 0) of every finite set A ⊆ ℝ. The proof
+    applies the Lebesgue–Besicovitch density theorem to obtain a density point x₀ of E,
+    selects a radius r > 0 with volume(closedBall x₀ r \ E) < r / |A|, sets a = r / (2R)
+    where R = 1 + ∑_{x ∈ A} |x|, and uses translation invariance and finite subadditivity of
+    Lebesgue measure on closedBall x₀ (r / 2) to produce a translate b for which a · A + b ⊆ E.
+    The statement matches Erdos120.erdos_120.variants.finite_set in
+    google-deepmind/formal-conjectures verbatim.
+  authors:
+    - "Drew Garman"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman"
+
+classification:
+  arxiv: ["math.CA", "math.CO"]
+  msc2020: ["28A75", "05D10"]
+
+sources:
+  - title: "Sur les distances des points dans les ensembles de mesure positive"
+    authors:
+      - "Hugo Steinhaus"
+    type: "article"
+    location: "Fundamenta Mathematicae 1 (1920), 93-104"
+    relationship: "formalizes"
+    note: "Formalizes the finite-set affine copy theorem: every positive-measure measurable subset of ℝ contains a · A + b (a ≠ 0) for any finite A ⊆ ℝ."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 120 (Formal Conjectures statement erdos_120.variants.finite_set)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/120"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/120.lean"
+    relationship: "adapts"
+    note: "Reproduces Erdos120For and erdos_120.variants.finite_set verbatim on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Erdos120.erdos_120.variants.finite_set completely with zero sorries, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    The open infinite-set conjecture erdos_120 is outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4 kernel and Mathlib"
+  notes: >-
+    Statement definition and theorem signature were audited line-by-line against upstream
+    FormalConjectures/ErdosProblems/120.lean; all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None. Erdos120For and erdos_120.variants.finite_set are reproduced verbatim from
+    FormalConjectures/ErdosProblems/120.lean using only standard Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified exact statement correspondence against FormalConjectures/ErdosProblems/120.lean,
+    confirmed zero warnings/errors under lake --wfail build Erdos120 Solution, confirmed exact
+    type and definition equality between Challenge and Solution environments, and verified
+    #print axioms reports only [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos120"
+  statements:
+    - source: "Steinhaus (1920) / FormalConjectures 120.lean finite_set"
+      lean: "Erdos120.erdos_120.variants.finite_set"
+      module: "Erdos120"
+      status: "proved"
+      note: "Exact match to upstream signature; proved via Lebesgue–Besicovitch density and measure subadditivity."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
